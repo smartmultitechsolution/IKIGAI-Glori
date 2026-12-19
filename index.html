@@ -1,0 +1,1390 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>GLORI ASSESSMENT</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --primary-dark: #5A52D5;
+            --bg-light: #f8f9fe;
+            --card-shadow: 0 10px 40px rgba(108, 99, 255, 0.08);
+            --radius: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg-light);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            padding: 20px;
+            min-height: 100vh;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.dark-mode {
+            background: #1a1a2e;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .card,
+        body.dark-mode .bg-white {
+            background: #16213e !important;
+            color: #e0e0e0 !important;
+            border-color: #2a3a5e !important;
+        }
+
+        body.dark-mode .nav-tabs .nav-link.active {
+            background: #16213e;
+            color: #6C63FF;
+            border-color: #6C63FF;
+        }
+
+        body.dark-mode .prompt-box {
+            background: #1a1a3e;
+            border-color: #2a3a5e;
+            color: #d0d0e0;
+        }
+
+        body.dark-mode .form-control,
+        body.dark-mode .form-select {
+            background: #1a1a3e;
+            border-color: #2a3a5e;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .form-control:focus,
+        body.dark-mode .form-select:focus {
+            background: #1a1a3e;
+            color: #e0e0e0;
+        }
+
+        .app-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* --- STYLE NAVBAR --- */
+        .navbar-custom {
+            background: #0206af !important;
+            border-radius: 16px;
+            padding: 12px 20px;
+            box-shadow: 0 8px 25px rgba(74, 144, 217, 0.3);
+            margin-bottom: 0px;
+        }
+
+        .navbar-custom .navbar-brand {
+            color: #ffffff !important;
+            font-weight: 700;
+        }
+
+        .navbar-custom .navbar-brand:hover {
+            color: #f0f4ff !important;
+        }
+
+        .navbar-custom .badge {
+            background: rgba(255, 255, 255, 0.2) !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .navbar-custom .dark-toggle {
+            color: #ffffff !important;
+        }
+
+        .navbar-custom .dark-toggle:hover {
+            color: #f0f4ff !important;
+        }
+
+        /* Dark mode untuk navbar */
+        body.dark-mode .navbar-custom {
+            background: #2C5F8A !important;
+            box-shadow: 0 8px 25px rgba(44, 95, 138, 0.4);
+        }
+
+        body.dark-mode .navbar-custom .navbar-brand {
+            color: #ffffff !important;
+        }
+
+        body.dark-mode .navbar-custom .badge {
+            background: rgba(255, 255, 255, 0.15) !important;
+            color: #ffffff !important;
+        }
+
+        body.dark-mode .navbar-custom .dark-toggle {
+            color: #ffffff !important;
+        }
+
+        .card {
+            border: none;
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+            transition: transform 0.2s;
+            background: #ffffff;
+        }
+
+        .card-header {
+            background: transparent;
+            border-bottom: 1px solid rgba(108, 99, 255, 0.08);
+            font-weight: 700;
+            padding: 1.25rem 1.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            border: none;
+            border-radius: 12px;
+            padding: 12px 28px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(108, 99, 255, 0.3);
+        }
+
+        .btn-outline-primary {
+            border-radius: 12px;
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-upload {
+            background: #00b894;
+            border: none;
+            border-radius: 12px;
+            padding: 10px 24px;
+            font-weight: 600;
+            color: white;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-upload:hover {
+            background: #00a381;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 184, 148, 0.3);
+            color: white;
+        }
+
+        body.dark-mode .btn-upload {
+            background: #00a381;
+        }
+
+        body.dark-mode .btn-upload:hover {
+            background: #008e6f;
+        }
+
+        .progress-bar-custom {
+            height: 8px;
+            border-radius: 10px;
+            background: #e9ecef;
+            overflow: hidden;
+        }
+
+        .progress-bar-custom .bar {
+            height: 100%;
+            background: linear-gradient(90deg, #6C63FF, #a29bfe);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .section-badge {
+            background: rgba(108, 99, 255, 0.12);
+            color: var(--primary);
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .question-text {
+            font-weight: 500;
+            font-size: 1.05rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            padding: 12px 16px;
+            transition: 0.2s;
+            background: #fafbff;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.15);
+        }
+
+        .prompt-box {
+            background: #f8f9fe;
+            border-radius: 16px;
+            padding: 20px;
+            max-height: 420px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            border: 1px solid #e9ecf5;
+            font-family: 'Courier New', monospace;
+        }
+
+        .nav-tabs .nav-link {
+            border-radius: 12px 12px 0 0;
+            font-weight: 500;
+            color: #6b7280;
+        }
+
+        .nav-tabs .nav-link.active {
+            color: var(--primary);
+            font-weight: 600;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .dark-toggle {
+            cursor: pointer;
+            font-size: 1.3rem;
+            color: #6b7280;
+            transition: 0.2s;
+        }
+
+        .dark-toggle:hover {
+            color: var(--primary);
+        }
+
+        .copy-btn {
+            border-radius: 40px;
+            padding: 6px 18px;
+            font-size: 0.8rem;
+        }
+
+        .scale-btn {
+            min-width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            border: 1px solid #d1d5db;
+            background: white;
+            transition: all 0.15s;
+            font-weight: 600;
+        }
+
+        .scale-btn:hover {
+            border-color: var(--primary);
+            background: rgba(108, 99, 255, 0.05);
+        }
+
+        .scale-btn.active-scale {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        body.dark-mode .scale-btn {
+            background: #1a1a3e;
+            border-color: #2a3a5e;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .scale-btn.active-scale {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Upload button pulse animation */
+        @keyframes pulse-upload {
+            0% { box-shadow: 0 0 0 0 rgba(0, 184, 148, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 184, 148, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 184, 148, 0); }
+        }
+
+        .btn-upload-pulse {
+            animation: pulse-upload 2s infinite;
+        }
+
+        /* --- OPTIMASI GAMBAR: LAZY LOAD, RESPONSIF, DAN TIDAK TERPOTONG --- */
+        .banner-wrapper {
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            background-color: #f0f2f7;
+            position: relative;
+        }
+
+        .banner-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+            background-color: #f0f2f7;
+            aspect-ratio: auto;
+        }
+
+        /* Logo navbar */
+        .navbar-custom .navbar-brand img {
+            height: 70px;
+            width: auto;
+            margin-right: 10px;
+            border-radius: 8px;
+            object-fit: contain;
+            
+        }
+
+        body.dark-mode .banner-wrapper {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- RESPONSIVITAS HP --- */
+        @media (max-width: 576px) {
+            body {
+                padding: 12px;
+            }
+            .navbar-custom {
+                padding: 10px 16px;
+                border-radius: 12px;
+                margin-bottom: 0px;
+            }
+            .card-header h5 {
+                font-size: 1rem;
+            }
+            .question-text {
+                font-size: 0.95rem;
+            }
+            .btn-upload {
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
+            .nav-tabs .nav-link {
+                font-size: 0.7rem;
+                padding: 8px 6px;
+                white-space: nowrap;
+            }
+            .banner-wrapper {
+                border-radius: 12px;
+                margin-bottom: 16px;
+            }
+            .navbar-custom .navbar-brand img {
+                height: 40px;
+            }
+            .stat-number {
+                font-size: 1.5rem;
+            }
+            .scale-btn {
+                min-width: 36px;
+                height: 36px;
+                font-size: 0.9rem;
+            }
+            .prompt-box {
+                font-size: 0.8rem;
+                max-height: 300px;
+                padding: 14px;
+            }
+            .app-container {
+                padding: 0 4px;
+            }
+            .card-body {
+                padding: 1rem !important;
+            }
+            .card-header {
+                padding: 0.75rem 1rem !important;
+            }
+            .d-flex.flex-wrap.gap-2 .btn {
+                font-size: 0.75rem;
+                padding: 6px 12px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .nav-tabs .nav-link {
+                font-size: 0.6rem;
+                padding: 6px 4px;
+            }
+            .navbar-custom .navbar-brand {
+                font-size: 0.9rem;
+            }
+            .navbar-custom .navbar-brand img {
+                height: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container" id="app">
+        <!-- NAVBAR -->
+        <nav class="navbar navbar-expand-lg navbar-custom">
+            <div class="container-fluid px-0">
+                <a class="navbar-brand fw-bold" href="#">
+                    <img src="https://adda.biz.id/uploads/Logo-Glori-transparan.png" 
+                         alt="Logo Glori" 
+                         loading="lazy" 
+                         decoding="async" />
+                    GLORI ASSESSMENT
+                </a>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="dark-toggle" id="darkToggle" title="Toggle Dark Mode">
+                        <i class="fas fa-moon"></i>
+                    </span>
+                    <span class="badge px-3 py-2 rounded-pill">
+                        <i class="fas fa-circle-check me-1"></i> v2.0
+                    </span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- BANNER IMAGE -->
+        <div class="banner-wrapper">
+            <img src="https://adda.biz.id/uploads/Assessment-3a.webp" 
+                 alt="Assessment Banner" 
+                 class="banner-image" 
+                 loading="lazy" 
+                 decoding="async" 
+                 width="1100" 
+                 height="400" />
+        </div>
+
+        <!-- DASHBOARD / TABS -->
+        <ul class="nav nav-tabs mb-4" id="mainTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="tab-dashboard" data-bs-toggle="tab" data-bs-target="#dashboard" type="button" role="tab">
+                    <i class="fas fa-home me-1"></i> Dashboard
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-interview" data-bs-toggle="tab" data-bs-target="#interview" type="button" role="tab">
+                    <i class="fas fa-comment-dots me-1"></i> Interview
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-prompts" data-bs-toggle="tab" data-bs-target="#prompts" type="button" role="tab">
+                    <i class="fas fa-wand-magic-sparkles me-1"></i> Prompt Generator
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-download" data-bs-toggle="tab" data-bs-target="#download" type="button" role="tab">
+                    <i class="fas fa-download me-1"></i> Download
+                </button>
+            </li>
+        </ul>
+
+        <!-- TAB CONTENT -->
+        <div class="tab-content">
+            <!-- DASHBOARD -->
+            <div class="tab-pane fade show active" id="dashboard" role="tabpanel">
+                <div class="row g-4">
+                    <div class="col-md-8">
+                        <div class="card p-4">
+                            <h3 class="fw-bold mb-2"><i class="fas fa-rocket text-primary me-2"></i> Temukan Karier & Bisnis Terbaik Anda</h3>
+                            <p class="text-secondary">"Jawab Sejujur mungkin agar hasilnya dapat bermanfaat untuk karier anda!"</p>
+                            <div class="d-flex flex-wrap gap-3 mt-3">
+                                <button class="btn btn-primary" @click="goToInterview">
+                                    <i class="fas fa-play me-2"></i> Mulai Interview
+                                </button>
+                                <button class="btn btn-outline-primary" @click="resetAll">
+                                    <i class="fas fa-rotate-right me-2"></i> Reset
+                                </button>
+                                <a href="https://forms.gle/toU9MkQQGzFQDR6v6" target="_blank" class="btn btn-success">
+                                    <i class="fas fa-cloud-upload-alt me-2"></i> Upload Data
+                                </a>
+                            </div>
+                            <hr class="my-4" />
+                            <div class="row text-center">
+                                <div class="col-6 col-md-3">
+                                    <div class="stat-number">{{ totalQuestions }}</div>
+                                    <div class="text-secondary small">Total Pertanyaan</div>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <div class="stat-number">{{ answeredCount }}</div>
+                                    <div class="text-secondary small">Terjawab</div>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <div class="stat-number">{{ progressPercent }}%</div>
+                                    <div class="text-secondary small">Progress</div>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <div class="stat-number">{{ currentSection }}/{{ totalSections }}</div>
+                                    <div class="text-secondary small">Bagian</div>
+                                </div>
+                            </div>
+                            <div class="progress-bar-custom mt-3">
+                                <div class="bar" :style="{ width: progressPercent + '%' }"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card p-4 h-100 d-flex flex-column justify-content-center">
+                            <h5><i class="fas fa-list-check text-primary me-2"></i> Modul</h5>
+                            <ul class="list-unstyled small">
+                                <li><i class="fas fa-check-circle text-success me-2"></i> IKIGAI Analysis</li>
+                                <li><i class="fas fa-check-circle text-success me-2"></i> Career Discovery</li>
+                                <li><i class="fas fa-check-circle text-success me-2"></i> Business Discovery</li>
+                                <li><i class="fas fa-check-circle text-success me-2"></i> Monetization</li>
+                                <li><i class="fas fa-check-circle text-success me-2"></i> Personal Branding</li>
+                                <li><i class="fas fa-check-circle text-success me-2"></i> Learning Roadmap</li>
+                                <li><i class="fas fa-check-circle text-success me-2"></i> AI Prompt Generator</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INTERVIEW -->
+            <div class="tab-pane fade" id="interview" role="tabpanel">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center flex-wrap">
+                        <span>
+                            <span class="section-badge">Bagian {{ currentSection }} / {{ totalSections }}</span>
+                            <span class="ms-2 fw-semibold">{{ sectionTitle }}</span>
+                        </span>
+                        <span class="text-secondary small">{{ answeredCount }} / {{ totalQuestions }} terjawab</span>
+                    </div>
+                    <div class="card-body p-4">
+                        <!-- progress mini -->
+                        <div class="progress-bar-custom mb-4">
+                            <div class="bar" :style="{ width: progressPercent + '%' }"></div>
+                        </div>
+
+                        <!-- questions container -->
+                        <div id="questionsContainer">
+                            <div v-for="(q, idx) in currentQuestions" :key="q.id" class="mb-4">
+                                <div class="question-text">{{ q.text }}</div>
+                                
+                                <!-- Text input -->
+                                <div v-if="q.type === 'text'">
+                                    <input type="text" class="form-control" :id="'input_' + q.id" :name="q.id" :placeholder="q.placeholder || 'Tulis jawaban Anda...'" v-model="answers[q.id]" />
+                                </div>
+                                
+                                <!-- Textarea -->
+                                <div v-else-if="q.type === 'textarea'">
+                                    <textarea class="form-control" :id="'input_' + q.id" :name="q.id" rows="3" :placeholder="q.placeholder || 'Ceritakan lebih detail...'" v-model="answers[q.id]"></textarea>
+                                </div>
+                                
+                                <!-- Select dropdown -->
+                                <div v-else-if="q.type === 'select'">
+                                    <select class="form-select" :id="'input_' + q.id" :name="q.id" v-model="answers[q.id]">
+                                        <option value="">Pilih...</option>
+                                        <option v-for="opt in q.options" :key="opt" :value="opt">{{ opt }}</option>
+                                    </select>
+                                </div>
+                                
+                                <!-- Scale 1-10 -->
+                                <div v-else-if="q.type === 'scale'">
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <button v-for="n in 10" :key="n" 
+                                                class="scale-btn" 
+                                                @click="answers[q.id] = n"
+                                                :class="{ 'active-scale': answers[q.id] == n }">
+                                            {{ n }}
+                                        </button>
+                                    </div>
+                                    <small class="text-secondary">(1 = sangat rendah, 10 = sangat tinggi)</small>
+                                </div>
+                                
+                                <!-- Radio buttons -->
+                                <div v-else-if="q.type === 'radio'">
+                                    <div class="d-flex flex-wrap gap-3">
+                                        <div v-for="opt in q.options" :key="opt" class="form-check">
+                                            <input class="form-check-input" type="radio" :id="'radio_' + q.id + '_' + opt" :name="q.id" :value="opt" v-model="answers[q.id]" />
+                                            <label class="form-check-label" :for="'radio_' + q.id + '_' + opt">{{ opt }}</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Checkboxes -->
+                                <div v-else-if="q.type === 'checkbox'">
+                                    <div v-for="opt in q.options" :key="opt" class="form-check">
+                                        <input class="form-check-input" type="checkbox" :id="'checkbox_' + q.id + '_' + opt" :value="opt" v-model="answers[q.id]" />
+                                        <label class="form-check-label" :for="'checkbox_' + q.id + '_' + opt">{{ opt }}</label>
+                                    </div>
+                                    <small class="text-secondary">(centang semua yang sesuai)</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- navigation -->
+                        <div class="d-flex justify-content-between mt-4 pt-3 border-top">
+                            <button class="btn btn-outline-secondary" @click="prevSection" :disabled="currentSection <= 1">
+                                <i class="fas fa-arrow-left me-1"></i> Kembali
+                            </button>
+                            <button class="btn btn-primary" @click="nextSection">
+                                {{ currentSection >= totalSections ? 'Selesai' : 'Selanjutnya' }}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROMPT GENERATOR -->
+            <div class="tab-pane fade" id="prompts" role="tabpanel">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span><i class="fas fa-wand-magic-sparkles me-2 text-primary"></i>Prompt Generator</span>
+                        <span class="badge bg-success">{{ answeredCount }}/{{ totalQuestions }} data</span>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="mb-3 d-flex flex-wrap gap-2">
+                            <button class="btn btn-primary btn-sm" @click="generatePrompt('master')"><i class="fas fa-file-lines me-1"></i> Master Prompt</button>
+                            <button class="btn btn-outline-primary btn-sm" @click="generatePrompt('career')"><i class="fas fa-briefcase me-1"></i> Career</button>
+                            <button class="btn btn-outline-primary btn-sm" @click="generatePrompt('business')"><i class="fas fa-store me-1"></i> Business</button>
+                            <button class="btn btn-outline-primary btn-sm" @click="generatePrompt('swot')"><i class="fas fa-chart-pie me-1"></i> SWOT</button>
+                            <button class="btn btn-outline-primary btn-sm" @click="generatePrompt('branding')"><i class="fas fa-tag me-1"></i> Branding</button>
+                            <button class="btn btn-outline-primary btn-sm" @click="generatePrompt('roadmap')"><i class="fas fa-road me-1"></i> Roadmap</button>
+                            <button class="btn btn-outline-primary btn-sm" @click="generatePrompt('monetize')"><i class="fas fa-coins me-1"></i> Monetisasi</button>
+                            <button class="btn btn-outline-primary btn-sm" @click="generatePrompt('content')"><i class="fas fa-newspaper me-1"></i> Konten</button>
+                        </div>
+                        <div v-if="activePrompt">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h6 class="mb-0"><i class="fas fa-quote-left text-primary me-1"></i> {{ activePromptLabel }}</h6>
+                                <button class="btn btn-sm btn-outline-secondary copy-btn" @click="copyPrompt"><i class="fas fa-copy me-1"></i> Copy</button>
+                            </div>
+                            <div class="prompt-box">{{ activePrompt }}</div>
+                        </div>
+                        <div v-else class="text-center py-5 text-secondary">
+                            <i class="fas fa-robot fa-3x mb-3 opacity-25"></i>
+                            <p>Jawab interview terlebih dahulu, lalu klik salah satu tombol di atas untuk menghasilkan prompt.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DOWNLOAD -->
+            <div class="tab-pane fade" id="download" role="tabpanel">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span><i class="fas fa-download me-2 text-primary"></i>Download Data</span>
+                        <a href="https://forms.gle/toU9MkQQGzFQDR6v6" target="_blank" class="btn-upload btn-sm" style="padding: 6px 16px; font-size: 0.85rem;">
+                            <i class="fas fa-cloud-upload-alt me-1"></i> Upload
+                        </a>
+                    </div>
+                    <div class="card-body p-4">
+                        <p class="text-secondary">Download semua jawaban dan prompt ke berbagai format.</p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <button class="btn btn-outline-primary" @click="exportTXT"><i class="fas fa-file-lines me-2"></i> Download TXT</button>
+                            <button class="btn btn-outline-primary" @click="exportPDF"><i class="fas fa-file-pdf me-2"></i> Download PDF</button>
+                            <button class="btn btn-outline-primary" @click="exportCSV"><i class="fas fa-file-csv me-2"></i> Download CSV</button>
+                        </div>
+                        <hr />
+                        <div class="small text-secondary">
+                            <i class="fas fa-info-circle me-1"></i> Data disimpan otomatis di browser (LocalStorage).
+                        </div>
+                        <div class="mt-3">
+                            <a href="https://forms.gle/toU9MkQQGzFQDR6v6" target="_blank" class="btn btn-success w-100">
+                                <i class="fas fa-cloud-upload-alt me-2"></i> Upload Data ke Google Form
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="text-center text-secondary small mt-5 pt-3 border-top">
+            <i class="fas fa-bolt text-primary me-1"></i> GLORI ASSESSMENT
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Vue 3 - Production Build -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+
+    <!-- jsPDF untuk Export PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+
+    <script>
+        const { createApp, ref, computed, watch, onMounted, reactive } = Vue;
+
+        // ------------------- DATA QUESTIONS -------------------
+        const SECTIONS = [{
+            id: 1,
+            title: 'Identitas Diri',
+            questions: [
+                { id: 'nama', text: 'Nama lengkap Anda', type: 'text', placeholder: 'Masukkan nama lengkap...' },
+                { id: 'usia', text: 'Usia Anda', type: 'text', placeholder: 'Contoh: 25' },
+                { id: 'pendidikan', text: 'Pendidikan terakhir', type: 'text', placeholder: 'SD, SMA, SMK' },
+                { id: 'pekerjaan', text: 'Pekerjaan saat ini', type: 'text', placeholder: 'Pelajar, Karyawan, Lainnya..' },
+            ]
+        }, {
+            id: 2,
+            title: 'Kepribadian',
+            questions: [
+                { id: 'kepribadian', text: 'Bagaimana Anda menggambarkan kepribadian Anda?', type: 'textarea',
+                    placeholder: 'Contoh: Ekstrovert, analitis, kreatif, suka tantangan...' },
+                { id: 'kepribadian_laptop', text: 'Apakah Anda memiliki Laptop?', type: 'textarea',
+                    placeholder: 'Contoh: Lenovo, Dell, HP, Asus .....' },
+                { id: 'kepribadian_skala', text: 'Seberapa ekstrovert Anda (1-10)?', type: 'scale' },
+                
+            ]
+        }, {
+            id: 3,
+            title: 'Passion & Minat',
+            questions: [
+                { id: 'passion_aktivitas', text: 'Aktivitas apa yang paling Anda sukai?', type: 'textarea',
+                    placeholder: 'Menulis, coding, desain, mengajar, dll.' },
+                { id: 'passion_lupa_waktu', text: 'Aktivitas apa yang membuat Anda lupa waktu?', type: 'textarea',
+                    placeholder: 'Membaca, bermain musik, berkebun, dll.' },
+                { id: 'passion_topik', text: 'Topik apa yang paling menarik bagi Anda?', type: 'textarea',
+                    placeholder: 'Teknologi, psikologi, bisnis, seni, dll.' },
+            ]
+        }, {
+            id: 4,
+            title: 'Skill & Keahlian',
+            questions: [
+                { id: 'skill_utama', text: 'Skill utama Anda (max 5)', type: 'textarea',
+                    placeholder: 'JavaScript, desain grafis, public speaking, dll.' },
+                { id: 'skill_soft', text: 'Soft skill yang Anda miliki', type: 'textarea',
+                    placeholder: 'Komunikasi, kepemimpinan, adaptasi, dll.' },
+                { id: 'skill_belajar', text: 'Skill yang ingin Anda pelajari', type: 'textarea',
+                    placeholder: 'AI, data science, copywriting, dll.' },
+            ]
+        }, {
+            id: 5,
+            title: 'Pengalaman',
+            questions: [
+                { id: 'pengalaman_kerja', text: 'Pengalaman kerja atau proyek signifikan', type: 'textarea',
+                    placeholder: '3 tahun di startup, freelance, dll.' },
+                { id: 'pengalaman_prestasi', text: 'Prestasi terbesar Anda?', type: 'textarea',
+                    placeholder: 'Memenangkan hackathon, meluncurkan produk, dll.' },
+                { id: 'pengalaman_kegagalan', text: 'Kegagalan yang pernah Anda alami dan pelajaran dari sana',
+                    type: 'textarea', placeholder: 'Ceritakan kegagalan dan pembelajaran...' },
+            ]
+        }, {
+            id: 6,
+            title: 'Nilai Hidup',
+            questions: [
+                { id: 'nilai_utama', text: 'Nilai hidup yang paling penting bagi Anda?', type: 'textarea',
+                    placeholder: 'Kejujuran, kebebasan, dampak sosial, dll.' },
+                { id: 'nilai_motivasi', text: 'Apa yang memotivasi Anda dalam bekerja?', type: 'textarea',
+                    placeholder: 'Uang, makna, kreativitas, dll.' },
+                { id: 'nilai_visi', text: 'Visi hidup Anda dalam 10 tahun', type: 'textarea',
+                    placeholder: 'Menjadi pemimpin di bidang AI...' },
+            ]
+        }, {
+            id: 7,
+            title: 'Target & Tujuan',
+            questions: [
+                { id: 'target_karier', text: 'Target karier Anda dalam 5 tahun', type: 'textarea',
+                    placeholder: 'Menjadi CTO, consultant, founder, dll.' },
+                { id: 'target_finansial', text: 'Target finansial Anda', type: 'text',
+                    placeholder: 'Penghasilan 100 juta/bulan, kebebasan finansial...' },
+                { id: 'target_dampak', text: 'Dampak yang ingin Anda ciptakan', type: 'textarea',
+                    placeholder: 'Membantu 1 juta orang, revolusi pendidikan, dll.' },
+            ]
+        }, {
+            id: 8,
+            title: 'Bisnis & Kewirausahaan',
+            questions: [
+                { id: 'bisnis_ide', text: 'Apakah Anda punya ide bisnis? Ceritakan', type: 'textarea',
+                    placeholder: 'Ide bisnis Anda...' },
+                { id: 'bisnis_pengalaman', text: 'Pengalaman berbisnis sebelumnya', type: 'textarea',
+                    placeholder: 'Pernah menjalankan usaha...' },
+                { id: 'bisnis_pola', text: 'Model bisnis yang Anda minati', type: 'select',
+                    options: ['B2B', 'B2C', 'SaaS', 'Konsultasi', 'E-commerce', 'Subscription', 'Lainnya'] },
+            ]
+        }, {
+            id: 9,
+            title: 'Lifestyle & Keseimbangan',
+            questions: [
+                { id: 'lifestyle_kerja', text: 'Gaya kerja ideal Anda?', type: 'textarea',
+                    placeholder: 'Remote, kolaboratif, fleksibel, dll.' },
+                { id: 'lifestyle_hiburan', text: 'Aktivitas di luar kerja yang Anda nikmati', type: 'textarea',
+                    placeholder: 'Olahraga, traveling, hobi, dll.' },
+                { id: 'lifestyle_keseimbangan', text: 'Seberapa penting keseimbangan kerja-hidup bagi Anda (1-10)?',
+                    type: 'scale' },
+            ]
+        }, {
+            id: 10,
+            title: 'Finansial',
+            questions: [
+                { id: 'finansial_kondisi', text: 'Kondisi finansial Anda saat ini', type: 'select',
+                    options: ['Stabil', 'Cukup', 'Butuh peningkatan', 'Darurat'] },
+                { id: 'finansial_target', text: 'Target pendapatan bulanan ideal', type: 'text',
+                    placeholder: 'Rp 50.000.000' },
+                { id: 'finansial_investasi', text: 'Pengetahuan Anda tentang investasi', type: 'select',
+                    options: ['Pemula', 'Menengah', 'Mahir'] },
+            ]
+        }, {
+            id: 11,
+            title: 'Learning & Pengembangan',
+            questions: [
+                { id: 'learning_gaya', text: 'Gaya belajar Anda yang paling efektif?', type: 'textarea',
+                    placeholder: 'Visual, praktik, membaca, dll.' },
+                { id: 'learning_topik', text: 'Topik yang ingin Anda pelajari dalam 1 tahun', type: 'textarea',
+                    placeholder: 'AI, bisnis, kepemimpinan, dll.' },
+                { id: 'learning_platform', text: 'Platform belajar yang Anda gunakan', type: 'textarea',
+                    placeholder: 'Coursera, Udemy, YouTube, Buku, Bootcamp, dll.' },
+            ]
+        }, {
+            id: 12,
+            title: 'AI Readiness',
+            questions: [
+                { id: 'ai_pengalaman', text: 'Pengalaman Anda dengan AI / ChatGPT', type: 'select',
+                    options: ['Pemula', 'Menengah', 'Mahir', 'Expert'] },
+                { id: 'ai_penggunaan', text: 'Bagaimana Anda menggunakan AI saat ini?', type: 'textarea',
+                    placeholder: 'Untuk riset, coding, menulis, dll.' },
+                { id: 'ai_harapan', text: 'Harapan Anda terhadap AI untuk karier', type: 'textarea',
+                    placeholder: 'Automasi, analisis, produktivitas, dll.' },
+            ]
+        }, {
+            id: 13,
+            title: 'Leadership & Kepemimpinan',
+            questions: [
+                { id: 'leadership_gaya', text: 'Gaya kepemimpinan Anda', type: 'select',
+                    options: ['Demokratis', 'Otoriter', 'Laissez-faire', 'Transformasional', 'Situasional'] },
+                { id: 'leadership_pengalaman', text: 'Pengalaman memimpin tim atau proyek', type: 'textarea',
+                    placeholder: 'Memimpin tim 10 orang...' },
+                { id: 'leadership_visi', text: 'Visi kepemimpinan Anda', type: 'textarea',
+                    placeholder: 'Membangun tim yang inovatif...' },
+            ]
+        }, {
+            id: 14,
+            title: 'Problem Solving',
+            questions: [
+                { id: 'problem_pendekatan', text: 'Pendekatan Anda dalam menyelesaikan masalah', type: 'textarea',
+                    placeholder: 'Analisis data, brainstorming, trial-error, dll.' },
+                { id: 'problem_kompleks', text: 'Contoh masalah kompleks yang pernah Anda selesaikan', type: 'textarea',
+                    placeholder: 'Ceritakan...' },
+                { id: 'problem_kreatif', text: 'Seberapa kreatif Anda dalam mencari solusi (1-10)?', type: 'scale' },
+            ]
+        }, {
+            id: 15,
+            title: 'Visi & Misi',
+            questions: [
+                { id: 'visi_dunia', text: 'Visi Anda untuk dunia', type: 'textarea',
+                    placeholder: 'Dunia yang lebih baik...' },
+                { id: 'visi_kontribusi', text: 'Kontribusi terbesar yang ingin Anda berikan', type: 'textarea',
+                    placeholder: 'Mendidik, inovasi, pelayanan, dll.' },
+                { id: 'visi_warisan', text: 'Warisan apa yang ingin Anda tinggalkan?', type: 'textarea',
+                    placeholder: 'Perubahan, inspirasi, dll.' },
+            ]
+        }, {
+            id: 16,
+            title: 'Masa Depan & Tren',
+            questions: [
+                { id: 'future_tren', text: 'Tren yang menurut Anda akan mengubah industri Anda', type: 'textarea',
+                    placeholder: 'AI, sustainability, remote work, dll.' },
+                { id: 'future_adaptasi', text: 'Bagaimana Anda beradaptasi dengan perubahan?', type: 'textarea',
+                    placeholder: 'Belajar terus, fleksibel, dll.' },
+                { id: 'future_skill', text: 'Skill yang akan sangat dibutuhkan di masa depan', type: 'textarea',
+                    placeholder: 'AI literacy, kreativitas, empati, dll.' },
+            ]
+        }, {
+            id: 17,
+            title: 'IKIGAI',
+            questions: [
+                { id: 'ikigai_love', text: 'Apa yang benar-benar Anda cintai?', type: 'textarea',
+                    placeholder: 'Mengajar, menulis, coding, dll.' },
+                { id: 'ikigai_goodat', text: 'Apa yang Anda kuasai dengan baik?', type: 'textarea',
+                    placeholder: 'Analisis data, desain, dll.' },
+                { id: 'ikigai_world', text: 'Apa yang dunia butuhkan dari Anda?', type: 'textarea',
+                    placeholder: 'Solusi inovatif, edukasi, dll.' },
+                { id: 'ikigai_paid', text: 'Kemampuan apa yang Anda miliki untuk dapatkan bayaran?', type: 'textarea',
+                    placeholder: 'Konsultasi, produk digital, dll.' },
+            ]
+        }, {
+            id: 18,
+            title: 'Review & Refleksi',
+            questions: [
+                { id: 'review_pelajaran', text: 'Pelajaran hidup terpenting yang Anda dapatkan', type: 'textarea',
+                    placeholder: 'Ketekunan, keberanian, dll.' },
+                { id: 'review_harapan', text: 'Harapan terbesar Anda untuk masa depan', type: 'textarea',
+                    placeholder: 'Kebahagiaan, kesuksesan, dll.' },
+                { id: 'review_pesan', text: 'Pesan untuk diri Anda sendiri di masa depan', type: 'textarea',
+                    placeholder: 'Teruslah berkembang...' },
+            ]
+        }];
+
+        // Flatten all questions for lookup
+        const ALL_QUESTIONS = SECTIONS.flatMap(s => s.questions);
+
+        // ------------------- VUE APP -------------------
+        const app = createApp({
+            setup() {
+                // state
+                const currentSection = ref(1);
+                const answers = reactive({});
+                const activePrompt = ref('');
+                const activePromptLabel = ref('');
+                const isDark = ref(false);
+
+                // computed
+                const totalSections = ref(SECTIONS.length);
+                const totalQuestions = computed(() => ALL_QUESTIONS.length);
+
+                const currentQuestions = computed(() => {
+                    const sec = SECTIONS.find(s => s.id === currentSection.value);
+                    return sec ? sec.questions : [];
+                });
+
+                const sectionTitle = computed(() => {
+                    const sec = SECTIONS.find(s => s.id === currentSection.value);
+                    return sec ? sec.title : '';
+                });
+
+                const answeredCount = computed(() => {
+                    let count = 0;
+                    for (const q of ALL_QUESTIONS) {
+                        const val = answers[q.id];
+                        if (val !== undefined && val !== null && val !== '' && !(Array.isArray(val) && val.length === 0)) {
+                            count++;
+                        }
+                    }
+                    return count;
+                });
+
+                const progressPercent = computed(() => {
+                    return Math.round((answeredCount.value / totalQuestions.value) * 100);
+                });
+
+                // methods
+                function goToInterview() {
+                    const tab = document.querySelector('#tab-interview');
+                    if (tab) tab.click();
+                }
+
+                function nextSection() {
+                    if (currentSection.value < totalSections.value) {
+                        currentSection.value++;
+                    } else {
+                        // finish, switch to prompts
+                        const tab = document.querySelector('#tab-prompts');
+                        if (tab) tab.click();
+                        // auto generate master prompt
+                        generatePrompt('master');
+                    }
+                    saveToLocalStorage();
+                }
+
+                function prevSection() {
+                    if (currentSection.value > 1) {
+                        currentSection.value--;
+                        saveToLocalStorage();
+                    }
+                }
+
+                function resetAll() {
+                    if (confirm('Reset semua data? Jawaban akan hilang.')) {
+                        for (const q of ALL_QUESTIONS) {
+                            delete answers[q.id];
+                        }
+                        currentSection.value = 1;
+                        activePrompt.value = '';
+                        activePromptLabel.value = '';
+                        saveToLocalStorage();
+                    }
+                }
+
+                // ----- PROMPT GENERATORS -----
+                function generatePrompt(type) {
+                    const data = buildDataObject();
+                    let prompt = '';
+                    let label = '';
+
+                    switch (type) {
+                        case 'master':
+                            prompt = buildMasterPrompt(data);
+                            label = 'Master Prompt (IKIGAI + Career + Business)';
+                            break;
+                        case 'career':
+                            prompt = buildCareerPrompt(data);
+                            label = 'Career Coach Prompt';
+                            break;
+                        case 'business':
+                            prompt = buildBusinessPrompt(data);
+                            label = 'Business Consultant Prompt';
+                            break;
+                        case 'swot':
+                            prompt = buildSWOTPrompt(data);
+                            label = 'SWOT Analysis Prompt';
+                            break;
+                        case 'branding':
+                            prompt = buildBrandingPrompt(data);
+                            label = 'Personal Branding Prompt';
+                            break;
+                        case 'roadmap':
+                            prompt = buildRoadmapPrompt(data);
+                            label = 'Learning Roadmap Prompt';
+                            break;
+                        case 'monetize':
+                            prompt = buildMonetizePrompt(data);
+                            label = 'Monetisasi Prompt';
+                            break;
+                        case 'content':
+                            prompt = buildContentPrompt(data);
+                            label = 'Content Strategy Prompt';
+                            break;
+                        default:
+                            prompt = 'Pilih tipe prompt yang valid.';
+                            label = 'Error';
+                    }
+
+                    activePrompt.value = prompt;
+                    activePromptLabel.value = label;
+                }
+
+                function buildDataObject() {
+                    const data = {};
+                    for (const q of ALL_QUESTIONS) {
+                        const val = answers[q.id];
+                        if (val !== undefined && val !== null && val !== '' && !(Array.isArray(val) && val.length === 0)) {
+                            data[q.id] = val;
+                        }
+                    }
+                    return data;
+                }
+
+                function buildMasterPrompt(data) {
+                    let p = `Anda adalah Career Coach kelas dunia, Business Consultant, Psychologist, IKIGAI Expert, HR Expert, Startup Mentor, dan AI Business Strategist.
+
+Tugas Anda adalah menganalisis seluruh data saya berdasarkan konsep IKIGAI dan memberikan rekomendasi karier, bisnis, serta pengembangan diri yang sangat mendalam.
+
+=========================
+DATA DIRI
+=========================
+`;
+                    for (const [key, val] of Object.entries(data)) {
+                        const q = ALL_QUESTIONS.find(q => q.id === key);
+                        const label = q ? q.text : key;
+                        p += `${label}: ${Array.isArray(val) ? val.join(', ') : val}\n`;
+                    }
+
+                    p += `
+=========================
+ANALISIS IKIGAI
+=========================
+Berdasarkan data di atas, lakukan analisis menyeluruh:
+
+1. **Analisis Love (Passion)** – Apa yang benar-benar membuat saya bersemangat?
+2. **Analisis Good At (Skill)** – Apa keahlian utama saya?
+3. **Analisis World Needs (Mission)** – Masalah apa yang bisa saya selesaikan untuk dunia?
+4. **Analisis Paid For (Vocation)** – Bagaimana saya bisa mendapatkan penghasilan?
+5. **Temukan IKIGAI Saya** – Titik temu dari keempat elemen.
+6. **Skor IKIGAI** – Berikan skor 1-100 untuk setiap elemen dan total.
+7. **Penjelasan** – Mengapa skor tersebut?
+8. **30 Profesi yang Cocok** – Daftar profesi yang sesuai dengan profil saya.
+9. **50 Ide Bisnis** – Ide bisnis yang cocok dengan skill dan passion saya.
+10. **Roadmap 5 Tahun** – Langkah-langkah strategis.
+11. **Skill yang Harus Dipelajari** – Prioritas pengembangan skill.
+12. **Risiko & Hambatan** – Apa yang bisa menghalangi?
+13. **Analisis SWOT** – Strengths, Weaknesses, Opportunities, Threats.
+14. **Peluang AI untuk Karier Saya** – Bagaimana AI bisa membantu?
+15. **Produk Digital yang Bisa Diciptakan** – Produk digital sesuai profil.
+16. **Target Market** – Siapa target pasar saya?
+17. **Strategi Konten** – Konten apa yang cocok untuk personal branding.
+18. **Personal Branding** – Bagaimana membangun citra profesional.
+19. **Monetisasi** – Strategi menghasilkan pendapatan.
+20. **Action Plan 30, 90, 365 Hari** – Langkah konkret.
+
+Berikan analisis yang detail, jujur, dan actionable. Gunakan data yang saya berikan sebagai fondasi utama.`;
+                    return p;
+                }
+
+                function buildCareerPrompt(data) {
+                    let p = `Anda adalah Career Coach expert. Berdasarkan data berikut, berikan rekomendasi karier terbaik untuk saya.\n\n`;
+                    for (const [key, val] of Object.entries(data)) {
+                        const q = ALL_QUESTIONS.find(q => q.id === key);
+                        const label = q ? q.text : key;
+                        p += `${label}: ${Array.isArray(val) ? val.join(', ') : val}\n`;
+                    }
+                    p += `\nBerikan: 5 rekomendasi karier terbaik, alasan, jalur karir, dan skill yang dibutuhkan.`;
+                    return p;
+                }
+
+                function buildBusinessPrompt(data) {
+                    let p = `Anda adalah Business Consultant. Berdasarkan data diri saya, berikan ide bisnis yang paling sesuai.\n\n`;
+                    for (const [key, val] of Object.entries(data)) {
+                        const q = ALL_QUESTIONS.find(q => q.id === key);
+                        const label = q ? q.text : key;
+                        p += `${label}: ${Array.isArray(val) ? val.join(', ') : val}\n`;
+                    }
+                    p += `\nBeri 10 ide bisnis, model bisnis, target pasar, dan langkah awal.`;
+                    return p;
+                }
+
+                function buildSWOTPrompt(data) {
+                    let p = `Lakukan analisis SWOT untuk diri saya berdasarkan data berikut.\n\n`;
+                    for (const [key, val] of Object.entries(data)) {
+                        const q = ALL_QUESTIONS.find(q => q.id === key);
+                        const label = q ? q.text : key;
+                        p += `${label}: ${Array.isArray(val) ? val.join(', ') : val}\n`;
+                    }
+                    p += `\nAnalisis Strengths, Weaknesses, Opportunities, Threats. Berikan strategi untuk memaksimalkan kekuatan dan peluang.`;
+                    return p;
+                }
+
+                function buildBrandingPrompt(data) {
+                    let p = `Bantu saya membangun personal branding yang kuat. Data saya:\n\n`;
+                    for (const [key, val] of Object.entries(data)) {
+                        const q = ALL_QUESTIONS.find(q => q.id === key);
+                        const label = q ? q.text : key;
+                        p += `${label}: ${Array.isArray(val) ? val.join(', ') : val}\n`;
+                    }
+                    p += `\nBerikan: positioning statement, platform yang tepat, jenis konten, dan strategi membangun otoritas.`;
+                    return p;
+                }
+
+                function buildRoadmapPrompt(data) {
+                    let p = `Buatkan learning roadmap 1, 3, dan 5 tahun untuk saya.\n\nData:\n`;
+                    for (const [key, val] of Object.entries(data)) {
+                        const q = ALL_QUESTIONS.find(q => q.id === key);
+                        const label = q ? q.text : key;
+                        p += `${label}: ${Array.isArray(val) ? val.join(', ') : val}\n`;
+                    }
+                    p += `\nRencana belajar, skill yang harus dikuasai, sumber belajar, dan milestone.`;
+                    return p;
+                }
+
+                function buildMonetizePrompt(data) {
+                    let p = `Berikan strategi monetisasi terbaik berdasarkan profil saya.\n\nData:\n`;
+                    for (const [key, val] of Object.entries(data)) {
+                        const q = ALL_QUESTIONS.find(q => q.id === key);
+                        const label = q ? q.text : key;
+                        p += `${label}: ${Array.isArray(val) ? val.join(', ') : val}\n`;
+                    }
+                    p += `\nSumber pendapatan potensial, model bisnis, pricing strategy, dan langkah awal monetisasi.`;
+                    return p;
+                }
+
+                function buildContentPrompt(data) {
+                    let p = `Buatkan strategi konten digital yang sesuai dengan profil saya.\n\nData:\n`;
+                    for (const [key, val] of Object.entries(data)) {
+                        const q = ALL_QUESTIONS.find(q => q.id === key);
+                        const label = q ? q.text : key;
+                        p += `${label}: ${Array.isArray(val) ? val.join(', ') : val}\n`;
+                    }
+                    p += `\nIde konten (blog, video, podcast, sosial media), platform, frekuensi, dan topik yang relevan.`;
+                    return p;
+                }
+
+                // ----- COPY & DOWNLOAD -----
+                function copyPrompt() {
+                    if (!activePrompt.value) return;
+                    navigator.clipboard.writeText(activePrompt.value).then(() => {
+                        alert('Prompt disalin ke clipboard!');
+                    }).catch(() => {
+                        // fallback
+                        const ta = document.createElement('textarea');
+                        ta.value = activePrompt.value;
+                        document.body.appendChild(ta);
+                        ta.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(ta);
+                        alert('Prompt disalin!');
+                    });
+                }
+
+                function exportTXT() {
+                    const data = buildExportData();
+                    downloadFile(data, 'glori_assessment_data.txt', 'text/plain');
+                }
+
+                function exportPDF() {
+                    const data = buildExportData();
+                    const { jsPDF } = window.jspdf;
+                    const doc = new jsPDF('p', 'mm', 'a4');
+                    
+                    // Header
+                    doc.setFontSize(18);
+                    doc.setTextColor(108, 99, 255);
+                    doc.text('GLORI ASSESSMENT', 14, 20);
+                    
+                    doc.setFontSize(12);
+                    doc.setTextColor(50);
+                    doc.text('Data Download', 14, 30);
+                    doc.line(14, 33, 196, 33);
+                    
+                    let yPos = 40;
+                    doc.setFontSize(10);
+                    doc.setTextColor(80);
+                    
+                    for (const [key, val] of Object.entries(data)) {
+                        const q = ALL_QUESTIONS.find(q => q.id === key);
+                        const label = q ? q.text : key;
+                        const text = `${label}: ${Array.isArray(val) ? val.join(', ') : val}`;
+                        
+                        // Check if need new page
+                        if (yPos > 270) {
+                            doc.addPage();
+                            yPos = 20;
+                        }
+                        
+                        doc.setTextColor(40);
+                        doc.setFont('helvetica', 'bold');
+                        doc.text(label + ':', 14, yPos);
+                        doc.setFont('helvetica', 'normal');
+                        doc.setTextColor(60);
+                        
+                        const valueText = Array.isArray(val) ? val.join(', ') : val;
+                        const lines = doc.splitTextToSize(valueText, 170);
+                        doc.text(lines, 14, yPos + 5);
+                        yPos += (lines.length * 5) + 8;
+                    }
+                    
+                    // Add prompt if exists
+                    if (activePrompt.value) {
+                        if (yPos > 250) {
+                            doc.addPage();
+                            yPos = 20;
+                        }
+                        doc.setTextColor(40);
+                        doc.setFont('helvetica', 'bold');
+                        doc.text('Generated Prompt:', 14, yPos);
+                        doc.setFont('helvetica', 'normal');
+                        yPos += 6;
+                        const promptLines = doc.splitTextToSize(activePrompt.value, 180);
+                        doc.text(promptLines, 14, yPos);
+                    }
+                    
+                    doc.save('glori_assessment_export.pdf');
+                }
+
+                function exportCSV() {
+                    const data = buildExportData();
+                    let csv = 'Pertanyaan,Jawaban\n';
+                    for (const [key, val] of Object.entries(data)) {
+                        const q = ALL_QUESTIONS.find(q => q.id === key);
+                        const label = q ? q.text : key;
+                        const value = Array.isArray(val) ? val.join('; ') : val;
+                        csv += `"${label}","${value}"\n`;
+                    }
+                    downloadFile(csv, 'glori_assessment_data.csv', 'text/csv');
+                }
+
+                function buildExportData() {
+                    const data = {};
+                    for (const q of ALL_QUESTIONS) {
+                        const val = answers[q.id];
+                        if (val !== undefined && val !== null && val !== '' && !(Array.isArray(val) && val.length === 0)) {
+                            data[q.id] = val;
+                        }
+                    }
+                    return data;
+                }
+
+                function downloadFile(content, filename, mimeType) {
+                    const blob = new Blob([content], { type: mimeType });
+                    const link = document.createElement('a');
+                    link.href = URL.createObjectURL(blob);
+                    link.download = filename;
+                    link.click();
+                    URL.revokeObjectURL(link.href);
+                }
+
+                // ----- LOCAL STORAGE -----
+                function saveToLocalStorage() {
+                    try {
+                        const data = {};
+                        for (const q of ALL_QUESTIONS) {
+                            if (answers[q.id] !== undefined) {
+                                data[q.id] = answers[q.id];
+                            }
+                        }
+                        localStorage.setItem('glori_answers', JSON.stringify(data));
+                        localStorage.setItem('glori_section', currentSection.value);
+                    } catch (e) { /* ignore */ }
+                }
+
+                function loadFromLocalStorage() {
+                    try {
+                        const raw = localStorage.getItem('glori_answers');
+                        if (raw) {
+                            const data = JSON.parse(raw);
+                            for (const [key, val] of Object.entries(data)) {
+                                answers[key] = val;
+                            }
+                        }
+                        const section = localStorage.getItem('glori_section');
+                        if (section) {
+                            currentSection.value = parseInt(section, 10) || 1;
+                        }
+                    } catch (e) { /* ignore */ }
+                }
+
+                // ----- DARK MODE -----
+                function toggleDark() {
+                    isDark.value = !isDark.value;
+                    document.body.classList.toggle('dark-mode', isDark.value);
+                    localStorage.setItem('glori_dark', isDark.value ? '1' : '0');
+                }
+
+                function loadDarkMode() {
+                    const val = localStorage.getItem('glori_dark');
+                    if (val === '1') {
+                        isDark.value = true;
+                        document.body.classList.add('dark-mode');
+                    }
+                }
+
+                // lifecycles
+                onMounted(() => {
+                    loadDarkMode();
+                    loadFromLocalStorage();
+                    // auto save on any change
+                    watch(answers, () => { saveToLocalStorage(); }, { deep: true });
+
+                    // dark toggle listener
+                    document.getElementById('darkToggle').addEventListener('click', toggleDark);
+                });
+
+                return {
+                    currentSection,
+                    totalSections,
+                    totalQuestions,
+                    currentQuestions,
+                    sectionTitle,
+                    answers,
+                    activePrompt,
+                    activePromptLabel,
+                    answeredCount,
+                    progressPercent,
+                    goToInterview,
+                    nextSection,
+                    prevSection,
+                    resetAll,
+                    generatePrompt,
+                    copyPrompt,
+                    exportTXT,
+                    exportPDF,
+                    exportCSV,
+                };
+            }
+        });
+
+        app.mount('#app');
+    </script>
+
+</body>
+</html>
